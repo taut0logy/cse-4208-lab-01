@@ -32,86 +32,77 @@ unsigned int wheelVAO, wheelVBO;
 unsigned int groundVAO, groundVBO;
 
 void initGeometry() {
-    // car body (rectangle) - centered at (0,0) relative to car center
+    // car body centered at (0,0) relative to car center
     // width 1.0, height 0.4
     float bodyVertices[] = {
         // x, y, z
-         0.5f,  0.2f, 0.0f,  // top right
-         0.5f, -0.2f, 0.0f,  // bottom right
-        -0.5f, -0.2f, 0.0f,  // bottom left
-        -0.5f,  0.2f, 0.0f   // top left 
+         0.5f,  0.2f, 0.0f,  // tr
+         0.5f, -0.2f, 0.0f,  // br
+        -0.5f,  0.2f, 0.0f,  // tl 
+
+         0.5f, -0.2f, 0.0f,  // br
+        -0.5f, -0.2f, 0.0f,  // bl
+        -0.5f,  0.2f, 0.0f   // tl 
     };
-    unsigned int bodyIndices[] = {
-        0, 1, 3, 
-        1, 2, 3
-    };
-    unsigned int bodyEBO;
 
     glGenVertexArrays(1, &bodyVAO);
     glGenBuffers(1, &bodyVBO);
-    glGenBuffers(1, &bodyEBO);
 
     glBindVertexArray(bodyVAO);
     glBindBuffer(GL_ARRAY_BUFFER, bodyVBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(bodyVertices), bodyVertices, GL_STATIC_DRAW);
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, bodyEBO);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(bodyIndices), bodyIndices, GL_STATIC_DRAW);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
 
-    // car top (trapezoid/window) - sits on top of body
+    // car top (trapezoid+window)
     // bottom width 0.6, top width 0.4, height 0.3
     // offset y by +0.2 (top of body)
     float topVertices[] = {
-         0.2f,  0.5f, 0.0f,  // top right
-         0.3f,  0.2f, 0.0f,  // top left
-        -0.3f,  0.2f, 0.0f,  // bottom left
-        -0.2f,  0.5f, 0.0f   // bottom right
+         0.2f,  0.5f, 0.0f,  // tr
+         0.3f,  0.2f, 0.0f,  // br
+        -0.2f,  0.5f, 0.0f,  // tl
+
+         0.3f,  0.2f, 0.0f,  // br
+        -0.3f,  0.2f, 0.0f,  // bl
+        -0.2f,  0.5f, 0.0f   // tl
     };
-    unsigned int topIndices[] = {
-        0, 1, 3,
-        1, 2, 3
-    };
-    unsigned int topEBO;
 
     glGenVertexArrays(1, &topVAO);
     glGenBuffers(1, &topVBO);
-    glGenBuffers(1, &topEBO);
 
     glBindVertexArray(topVAO);
     glBindBuffer(GL_ARRAY_BUFFER, topVBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(topVertices), topVertices, GL_STATIC_DRAW);
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, topEBO);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(topIndices), topIndices, GL_STATIC_DRAW);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
 
     // windows
     float windowVertices[] = {
         // left window
-        -0.28f, 0.22f, 0.0f, // 0 BL
-        -0.02f, 0.22f, 0.0f, // 1 BR
-        -0.02f, 0.45f, 0.0f, // 2 TR
-        -0.19f, 0.45f, 0.0f, // 3 TL
+        -0.28f, 0.22f, 0.0f, // bl
+        -0.02f, 0.22f, 0.0f, // br
+        -0.19f, 0.45f, 0.0f, // tl
+
+        -0.02f, 0.22f, 0.0f, // br
+        -0.02f, 0.45f, 0.0f, // tr
+        -0.19f, 0.45f, 0.0f, // tl
+        
         // right window
-         0.02f, 0.22f, 0.0f, // 4 BL
-         0.28f, 0.22f, 0.0f, // 5 BR
-         0.20f, 0.45f, 0.0f, // 6 TR
-         0.02f, 0.45f, 0.0f  // 7 TL
+         0.02f, 0.22f, 0.0f, // bl
+         0.28f, 0.22f, 0.0f, // br
+         0.02f, 0.45f, 0.0f, // tl
+
+         0.28f, 0.22f, 0.0f, // br
+         0.20f, 0.45f, 0.0f, // tr
+         0.02f, 0.45f, 0.0f  // tl
     };
-    unsigned int windowIndices[] = {
-        0, 1, 3,  1, 2, 3,   // left
-        4, 5, 7,  5, 6, 7    // right
-    };
-    unsigned int windowEBO;
+
     glGenVertexArrays(1, &windowVAO);
     glGenBuffers(1, &windowVBO);
-    glGenBuffers(1, &windowEBO);
+
     glBindVertexArray(windowVAO);
     glBindBuffer(GL_ARRAY_BUFFER, windowVBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(windowVertices), windowVertices, GL_STATIC_DRAW);
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, windowEBO);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(windowIndices), windowIndices, GL_STATIC_DRAW);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
     
@@ -210,17 +201,17 @@ int main()
         // Body Color: Red
         glUniform4f(colorLoc, 0.8f, 0.2f, 0.2f, 1.0f); 
         glBindVertexArray(bodyVAO);
-        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+        glDrawArrays(GL_TRIANGLES, 0, 6);
 
         // draw Car Top
         glUniform4f(colorLoc, 0.2f, 0.2f, 0.8f, 1.0f); // Blue
         glBindVertexArray(topVAO);
-        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+        glDrawArrays(GL_TRIANGLES, 0, 6);
 
         // draw Windows
         glUniform4f(colorLoc, 0.6f, 0.8f, 1.0f, 1.0f); // Light Blue
         glBindVertexArray(windowVAO);
-        glDrawElements(GL_TRIANGLES, 12, GL_UNSIGNED_INT, 0);
+        glDrawArrays(GL_TRIANGLES, 0, 12);
 
         // draw Wheels
         // Wheel positions relative to car center
@@ -228,15 +219,13 @@ int main()
         float wheelX[] = { -0.3f, 0.3f };
 
         for(int i=0; i<2; i++) {
-             // Wheel Transform = Global * Translate(LocalPos) * Rotate(WheelRot)
              glm::mat4 wheelMat = globalTransform;
              wheelMat = glm::translate(wheelMat, glm::vec3(wheelX[i], wheelY, 0.0f));
              wheelMat = glm::rotate(wheelMat, glm::radians(wheelRotation), glm::vec3(0.0f, 0.0f, 1.0f));
              
              shader.setMat4("transform", glm::value_ptr(wheelMat));
              
-             // Wheel Color: Black
-             glUniform4f(colorLoc, 0.1f, 0.1f, 0.1f, 1.0f);
+             glUniform4f(colorLoc, 0.1f, 0.1f, 0.1f, 1.0f); // black
              glBindVertexArray(wheelVAO);
              // Draw Fan (17 vertices: center + 16 perimeter + 1 closure)
              glDrawArrays(GL_TRIANGLE_FAN, 0, 18);
